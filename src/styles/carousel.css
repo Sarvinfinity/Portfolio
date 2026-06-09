@@ -1,0 +1,32 @@
+@import 'slick-carousel/slick/slick.css';
+@import 'slick-carousel/slick/slick-theme.css';
+
+/* Custom carousel styling */
+.works-slider .slick-dots li button:before {
+  color: white;
+  font-size: 10px;
+}
+
+.works-slider .slick-dots li.slick-active button:before {
+  color: white;
+  opacity: 1;
+}
+
+.works-slider .slick-prev,
+.works-slider .slick-next {
+  z-index: 1;
+}
+
+.works-slider .slick-prev:before,
+.works-slider .slick-next:before {
+  color: white;
+  font-size: 30px;
+}
+
+.works-slider .slick-prev {
+  left: -40px;
+}
+
+.works-slider .slick-next {
+  right: -40px;
+}
