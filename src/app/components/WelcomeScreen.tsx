@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import logo from "../../imports/ChatGPT_Image_Jun_2__2026__12_35_47_AM-removebg-preview-1.png";
 
 const greetings = [
   { text: "Vanakkam", lang: "Tamil" },
@@ -21,14 +22,14 @@ export default function WelcomeScreen({ onComplete }: Props) {
 
     const timer = setTimeout(() => {
       setIndex((i) => i + 1);
-    }, 1800);
+    }, 800);
 
     return () => clearTimeout(timer);
   }, [index]);
 
   useEffect(() => {
     if (index >= greetings.length - 1) {
-      const delay = greetings[index].logo ? 2400 : 900;
+      const delay = greetings[index].logo ? 2400 : 400;
       const t = setTimeout(() => onComplete?.(), delay);
       return () => clearTimeout(t);
     }
@@ -82,19 +83,23 @@ export default function WelcomeScreen({ onComplete }: Props) {
           </p>
           {greetings[index].logo ? (
             <motion.div
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: [0.7, 1.1, 1] }}
-              exit={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: [0.8, 1.05, 1] }}
+              exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.9, ease: "easeOut" }}
               className="flex flex-col items-center gap-6"
             >
+              {/* 
+                FUTURE ANIMATION COMPATIBILITY:
+                Placeholder for advanced brand logo entry effect (e.g. Decent / Split text, or custom glow).
+              */}
               <motion.div
-                className="grid h-32 w-32 place-items-center rounded-full border border-white/30 bg-white/10 text-4xl font-bold text-white"
-                initial={{ rotate: -15, opacity: 0.4 }}
+                initial={{ rotate: -5, opacity: 0 }}
                 animate={{ rotate: 0, opacity: 1 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
+                className="flex items-center justify-center"
               >
-                S
+                <img src={logo} alt="Sarvesh Logo" className="h-32 w-auto object-contain" />
               </motion.div>
               <h1
                 className="text-5xl uppercase"

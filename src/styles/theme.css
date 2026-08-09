@@ -1,7 +1,23 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-size: 16px;
+  /* Tastefully increased base font sizes to scale up the UI appropriately */
+  --font-size: 16px; /* Standard base for mobile */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --font-size: 17px; /* Modestly larger for tablets */
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --font-size: 18px; /* Aptful, slightly larger scale for desktop */
+  }
+}
+
+:root {
   --background: #ffffff;
   --foreground: oklch(0.145 0 0);
   --card: #ffffff;
@@ -135,6 +151,7 @@
 
   html {
     font-size: var(--font-size);
+    scroll-behavior: smooth;
   }
 
   h1 {
